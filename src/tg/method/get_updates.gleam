@@ -84,9 +84,9 @@ pub fn timeout(
 /// Set the updates you want to receive. By default, this is the `supported_updates` list.
 pub fn allowed_updates(
   builder: GetUpdatesRequestBuilder,
-  timeout: Int,
+  allowed_updates: List(String),
 ) -> GetUpdatesRequestBuilder {
-  GetUpdatesRequestBuilder(..builder, timeout:)
+  GetUpdatesRequestBuilder(..builder, allowed_updates:)
 }
 
 pub fn build(

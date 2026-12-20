@@ -77,7 +77,7 @@ pub fn describe_error(error: TgError) -> String {
     FailedToDecodeResponse(error:) -> describe_json_decode_error(error)
     FailedToDecodePayload(errors:, payload: _) ->
       "Failed to decode payload, errors: " <> describe_decode_errors(errors)
-    TelegramError(description:) -> "Teelgram Error: " <> description
+    TelegramError(description:) -> "Telegram Error: " <> description
   }
 }
 
@@ -96,7 +96,7 @@ fn describe_json_decode_error(error: json.DecodeError) {
   case error {
     json.UnexpectedEndOfInput -> "Unexpected end of input"
     json.UnexpectedByte(byte) -> "Unexpected byte: " <> byte
-    json.UnexpectedSequence(sequence) -> "Unexptected sequence: " <> sequence
+    json.UnexpectedSequence(sequence) -> "Unexpected sequence: " <> sequence
     json.UnableToDecode(errors) ->
       "Unable to decode, issues: " <> describe_decode_errors(errors)
   }
